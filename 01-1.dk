@@ -1,0 +1,22 @@
+import exp.io.*;
+import exp.containers.*;
+import exp.algorithms.*;
+
+fun main() = {
+    var m: Map[i32, i32];
+    while (true) {
+        var x = readI32();
+        if (x == 0)
+            break;
+        if (not m.contains(x))
+            m.insert(x, 0);
+        m.at(x) += 1;
+    }
+
+    var l: List[(i32, i32)];
+    for (kv in m.nodesInOrder())
+        l.push((-(*kv).value, (*kv).key));
+    sort[(i32, i32)](&l);
+
+    print(l.at(0)._2 * l.at(1)._2 * l.at(2)._2);
+}
