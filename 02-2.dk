@@ -4,9 +4,8 @@ fun main() = {
     let s = readLine();
     for (i in 0..s.length())
         x[s.at(i) as i32] = true;
-    let a = "rvbgyo";
-    var p = a.length() - 1;
-    while (not x[a[p] as i32])
+    var p = 5;
+    while (not x["rvbgyo"[p] as i32])
         p -= 1;
     print(6 * s.length() - p);
 }
