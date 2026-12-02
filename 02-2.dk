@@ -1,0 +1,19 @@
+import exp.io.*;
+fun main() = {
+    var count: i32[256];
+    let line = readLine();
+    for (i in 0..line.length())
+        count[line.at(i) as i32] += 1;
+    let abc = "rvbgyo";
+    var prev = 0;
+    var ans = 0;
+    for (i in 0..abc.length()) {
+        let n = count[abc[i] as i32];
+        ans += 6 * n;
+        if (n > 0) {
+            ans += prev - i as i32;
+            prev = i as i32;
+        }
+    }
+    print(ans);
+}
