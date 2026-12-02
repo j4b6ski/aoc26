@@ -5,9 +5,8 @@ fun main() = {
     for (i in 0..s.length())
         x[s.at(i) as i32] = true;
     let a = "rvbgyo";
-    var p = 0i64;
-    for (i in 0..a.length())
-        if (x[a[i] as i32])
-            p = i;
+    var p = a.length() - 1;
+    while (not x[a[p] as i32])
+        p -= 1;
     print(6 * s.length() - p);
 }
