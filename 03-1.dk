@@ -1,0 +1,26 @@
+import exp.io.*;
+import std.math.*;
+
+fun main() = {
+    var b: List[String];
+    var i = 0;
+    var ans = 0;
+    while (true) {
+        let l = readLine();
+        if (l.length() == 0)
+            break;
+        b.push(move l);
+        for (j in 0..b.at(0).length()) {
+            for (k in 1..min(i, j)+1) {
+                if (b.at(i).at(j) == '#' and
+                    b.at(i).at(j-k) == '#' and
+                    b.at(i-k).at(j) == '#' and
+                    b.at(i-k).at(j-k) == '#') {
+                    ans += 1;
+                }
+            }
+        }
+        i += 1;
+    }
+    print(ans);
+}
