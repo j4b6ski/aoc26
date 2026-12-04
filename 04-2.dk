@@ -1,0 +1,33 @@
+import exp.io.*;
+
+fun main() = {
+    var s: String;
+    while (true) {
+        let w = readLine();
+        if (w.length() == 0)
+            break;
+        s.append(&w);
+    }
+    var ans = 0;
+    for (l in 1..s.length()+1) {
+        var ok = true;
+        for (i in 0..l) {
+            var j = i;
+            while (j < s.length() and s.at(j) == '?')
+                j += l;
+            var k = j+l;
+            while (k < s.length()) {
+                if (s.at(j) != s.at(k) and s.at(k) != '?') {
+                    ok = false;
+                    break for;
+                }
+                k += l;
+            }
+        }
+        if (ok) {
+            ans += l as i32;
+            break;
+        }
+    }
+    print(ans);
+}
