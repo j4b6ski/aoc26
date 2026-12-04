@@ -1,33 +1,18 @@
 import exp.io.*;
-
 fun main() = {
     var s: String;
-    while (true) {
-        let w = readLine();
-        if (w.length() == 0)
-            break;
-        s.append(&w);
-    }
-    var ans = 0;
-    for (l in 1..s.length()+1) {
-        var ok = true;
-        for (i in 0..l) {
-            var j = i;
-            while (j < s.length() and s.at(j) == '?')
-                j += l;
-            var k = j+l;
-            while (k < s.length()) {
-                if (s.at(j) != s.at(k) and s.at(k) != '?') {
-                    ok = false;
-                    break for;
-                }
-                k += l;
-            }
+    while ({let w = readLine(); s.append(&w); w.length() > 0}) {}
+    for f(p in 1..s.length()+1) {
+        var x = copy s;
+        for (i in p..s.length()) {
+            let c = s.at(i);
+            var d: ref char = x.at(i % p);
+            if (d == '?')
+                d = c;
+            else if (d != c != '?')
+                continue f;
         }
-        if (ok) {
-            ans += l as i32;
-            break;
-        }
+        print(p);
+        return 0;
     }
-    print(ans);
 }
