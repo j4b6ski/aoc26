@@ -1,0 +1,70 @@
+import exp.io.*;
+import exp.containers.*;
+
+class A { a: i32; }
+class M { a: i32; }
+class D { a: i32; }
+class R { a: i32; b: i32; }
+class O {}
+class B {}
+
+fun main() = {
+    var s: String;
+    var os: List[A|M|D|R|O|B];
+    while ({s = readWord(); s.length() > 0}) {
+        if (s.at(1) == 'o')
+            os.push(O());
+        else if (s.at(1) == 'b')
+            os.push(B());
+        else if (s.at(1) == '*')
+            os.push(M(s.at(2)-'0'));
+        else if (s.at(1) == '/')
+            os.push(D(s.at(2)-'0'));
+        else if (s.at(2) == '-')
+            os.push(R(s.at(1)-'0', s.at(4)-'0'));
+        else
+            os.push(A(s.at(1)-'0'));
+    }
+    var n: Map[i32,i64];
+    n.insert(0,0);
+    for (let i in 1..4) {
+        for (let k in n.keys()) {
+            for (let o in os) {
+                match (o) {
+                    case a: A = n.insert(k*10+a.a,i);
+                    case m: M = n.insert(k*m.a,i);
+                    case d: D = n.insert(k/d.a,i);
+                    case r: R = {
+                        var x = k;
+                        var y = 0;
+                        var e = 0;
+                        while (x > 0 or e == 0) {
+                            let d = x%10;
+                            y += (if d == r.a then r.b else d) * 10**e;
+                            x /= 10;
+                            e += 1;
+                        }
+                        n.insert(y,i);
+                    };
+                    case o: O = {
+                        var x = k;
+                        var y = 0;
+                        var e = 0;
+                        while (x > 0) {
+                            y += (x%8) * 10**e;
+                            x /= 8;
+                            e += 1;
+                        }
+                        n.insert(y,i);
+                    };
+                    case b: B = n.insert(k/10,i);
+                }
+
+            }
+        }
+    }
+    var t = 0;
+    for (let k in n.keys())
+        t += k;
+    print(t);
+}
