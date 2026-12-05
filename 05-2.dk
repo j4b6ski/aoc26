@@ -1,73 +1,39 @@
 import exp.io.*;
 import exp.containers.*;
 
-class A { a: i32; }
-class M { a: i32; }
-class D { a: i32; }
-class R { a: i32; b: i32; }
-class O {}
-class B {}
+fun oct(x:i32)->i32 = if x < 8 then x else 10*oct(x/8) + x%8;
+fun rep(k:i32, a:i32, b:i32)->i32 = 10*(if k < 10 then 0 else rep(k/10,a,b)) + (if k%10 == a then b else k%10);
 
 fun main() = {
     var s: String;
-    var os: List[A|M|D|R|O|B];
-    while ({s = readWord(); s.length() > 0}) {
-        if (s.at(1) == 'o')
-            os.push(O());
-        else if (s.at(1) == 'b')
-            os.push(B());
-        else if (s.at(1) == '*')
-            os.push(M(s.at(2)-'0'));
-        else if (s.at(1) == '/')
-            os.push(D(s.at(2)-'0'));
-        else if (s.at(2) == '-')
-            os.push(R(s.at(1)-'0', s.at(4)-'0'));
-        else
-            os.push(A(s.at(1)-'0'));
-    }
-    var n: Map[i32,bool];
+    var os: List[String];
+    while ({s = readWord(); s.length() > 0})
+        os.push(move s);
+    var t = 0;
+    var b: bool[10000];
     var q: Queue[i32];
     q.push(0);
     while (not q.isEmpty()) {
         let k = q.pop();
-        if (n.contains(k) or k > 9999)
+        if (k > 9999 or b[k])
             continue;
-        n.insert(k, true);
-        for (let o in os) {
-            match (o) {
-                case a: A = q.push(k*10+a.a);
-                case m: M = q.push(k*m.a);
-                case d: D = q.push(k/d.a);
-                case r: R = {
-                    var x = k;
-                    var y = 0;
-                    var e = 0;
-                    while (x > 0 or e == 0) {
-                        let d = x%10;
-                        y += (if d == r.a then r.b else d) * 10**e;
-                        x /= 10;
-                        e += 1;
-                    }
-                    q.push(y);
-                };
-                case o: O = {
-                    var x = k;
-                    var y = 0;
-                    var e = 0;
-                    while (x > 0) {
-                        y += (x%8) * 10**e;
-                        x /= 8;
-                        e += 1;
-                    }
-                    q.push(y);
-                };
-                case b: B = q.push(k/10);
-            }
-
+        b[k] = true;
+        t += k;
+        for (i in 0..os.length()) {
+            let o: ref String = os.at(i);
+            if (o.at(1) == '*')
+                q.push(k*(o.at(2)-'0'));
+            else if (o.at(1) == '/')
+                q.push(k/(o.at(2)-'0'));
+            else if (o.at(1) == 'b')
+                q.push(k/10);
+            else if (o.at(1) == 'o')
+                q.push(oct(k));
+            else if (o.at(2) == '-')
+                q.push(rep(k,o.at(1)-'0',o.at(4)-'0'));
+            else
+                q.push(k*10+(o.at(1)-'0'));
         }
     }
-    var t = 0;
-    for (let k in n.keys())
-        t += k;
     print(t);
 }
