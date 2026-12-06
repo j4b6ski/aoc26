@@ -2,51 +2,36 @@ import exp.io.*;
 import exp.containers.*;
 import std.math.*;
 
-fun p(s: String) = {
-    var a: List[i32];
-    var x = 0;
-    for (i in 0..s.length())
-        if ('0' <= s.at(i) <= '9')
-            x = 10*x + (s.at(i)-'0');
-        else {
-            a.push(x);
-            x = 0;
-        }
-    a.push(x);
-    return a;
-}
-
 fun main() = {
     var g: List[List[i32]];
-    var s: String;
-    while ({s = readLine(); s.length() > 0}) {
-        let ln = p(move s);
-        let v = ln.at(0);
-        for (i in 1..ln.length()) {
-            let w = ln.at(i);
-            while (g.length() < max(v,w)) {
+    var b: List[bool];
+    var v: i32;
+    while ({v = readI32(); v > 0}) {
+        var c = ',';
+        while (c == ',') {
+            var w = 0;
+            while ({c = readChar(); '0' <= c <= '9'})
+                w = 10*w + (c-'0');
+            while (g.length() <= max(v,w)) {
                 var x: List[i32];
                 g.push(move x);
+                b.push(true);
             }
-            g.at(v-1).push(w-1);
-            g.at(w-1).push(v-1);
+            g.at(v).push(w);
+            g.at(w).push(v);
         }
     }
     var q: Queue[i32];
-    var b: List[bool];
-    for (i in 0..g.length())
-        b.push(true);
     for (i in 0..g.length())
         if (g.at(i).length() == 2) {
             q.push(i as i32);
             b.at(i) = false;
         }
     while (q.length() > 1)
-        for (_ in 0..q.length())
-            for (w in g.at(q.pop()))
-                if (b.at(w)) {
-                    b.at(w) = false;
-                    q.push(w);
-                }
-    print(q.pop()+1);
+        for (w in g.at(q.pop()))
+            if (b.at(w)) {
+                b.at(w) = false;
+                q.push(w);
+            }
+    print(q.pop());
 }
