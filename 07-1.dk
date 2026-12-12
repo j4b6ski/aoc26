@@ -1,45 +1,28 @@
 import exp.io.*;
 import exp.containers.*;
-var m: Map[String, (((i32,i32) as type)|(i32,i32,String)|(String,String))];
-fun dfs(s: ref String) -> (i32,i32) = {
-    match (&(*m.find(s)).value) {
-        case a: (i32, i32) = { return a; };
-        case b: ref (i32, i32, String) = {
-            let p = dfs(&b._3);
-            return (b._1 + p._1, b._2 + p._2);
-        };
-        case c: ref (String, String) = {
-            let p1 = dfs(&c._1);
-            let p2 = dfs(&c._2);
-            return ((p1._1 + p2._1)/2, (p1._2 + p2._2)/2);
-        };
+var m: Map[String, ((i32,i32) as type)|(i32,i32,String)|(String,String)];
+fun d(s: ref String) -> (i32,i32) = match (m.at(copy s)) {
+    case a: (i32, i32) = a;
+    case b: ref (i32, i32, String) = {
+        let p = d(&b._3);
+        (b._1 + p._1, b._2 + p._2)
+    };
+    case c: ref (String, String) = {
+        let p = d(&c._1);
+        let q = d(&c._2);
+        ((p._1+q._1)/2, (p._2+q._2)/2)
     };
 }
 fun main() = {
     var s: String;
-    while ({s = readWord(); s.length() != 0}) {
-        readWord();
-        let c = readChar();
-        if (c == 'a') {
-            readWord();
-            let x = readI32();
-            let y = readI32();
-            m.insert(move s, (x,y));
-        } else if (c == 'b') {
-            readWord();
-            let s2 = readWord();
-            readWord();
-            let s3 = readWord();
-            m.insert(move s, (move s2,move s3));
-        } else {
-            let x = (if c == '+' then 1 else -1) * readI32();
-            let y = (if readChar() == '+' then 1 else -1) * readI32();
-            readWord();
-            let s2 = readWord();
-            m.insert(move s, (x,y,move s2));
-        }
-    }
-    var r = "SHOVEL".toString();
-    let p = dfs(&r);
+    var c: char;
+    while ({s = readWord(); readWord().length() != 0})
+        if ({c = readChar(); c == 'a'})
+            m.insert(move s, ({readWord();readI32()}, readI32()));
+        else if (c == 'b')
+            m.insert(move s, ({readWord();readWord()}, {readWord();readWord()}));
+        else
+            m.insert(move s, ((44-(c as i8))*readI32(), readI32(), {readWord();readWord()}));
+    let p = d(s.append("SHOVEL"));
     print(f"{p._1},{p._2}\n");
 }
