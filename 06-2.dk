@@ -3,7 +3,7 @@ import exp.containers.*;
 import std.math.*;
 fun main() = {
     var g: List[List[i32]];
-    var d: List[i32][2];
+    var d: List[i32[2]];
     {
         var v: i32;
         while ({v = readI32(); v > 0}) {
@@ -15,8 +15,7 @@ fun main() = {
                 while (g.length() <= max(v,w)) {
                     var x: List[i32];
                     g.push(move x);
-                    for (i in 0..2)
-                        d[i].push(-1);
+                    d.push([-1,-1]);
                 }
                 g.at(v).push(w);
                 g.at(w).push(v);
@@ -27,8 +26,7 @@ fun main() = {
     while (g.at(s[0]).length() != 2)
         s[0] += 1;
     for (i in 0..2) {
-        var di: ref List[i32] = &d[i];
-        di.at(s[i]) = 0;
+        d.at(s[i])[i] = 0;
         var q: Queue[i32];
         q.push(s[i]);
         while (q.length() > 0) {
@@ -36,8 +34,8 @@ fun main() = {
             if (s[1] == -1 and v != s[0] and g.at(v).length() == 2)
                 s[1] = v;
             for (w in g.at(v))
-                if (di.at(w) == -1) {
-                    di.at(w) = di.at(v)+1;
+                if (d.at(w)[i] == -1) {
+                    d.at(w)[i] = d.at(v)[i]+1;
                     q.push(w);
                 }
         }
@@ -47,8 +45,8 @@ fun main() = {
         for (y in [-1, 1])
             for (f in [0,1])
                 for (v in [2, 3, 2026]) {
-                    let a = d[0].at(v) - d[0].at(1);
-                    let b = d[1].at(v) - d[1].at(1);
+                    let a = d.at(v)[0] - d.at(1)[0];
+                    let b = d.at(v)[1] - d.at(1)[1];
                     let c = [(a-b)/2, (a+b)/2];
                     let p = (P[0]._1 + x*c[f], P[0]._2 + y*c[1-f]);
                     if (v == 2026) {
