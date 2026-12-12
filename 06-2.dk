@@ -4,39 +4,38 @@ import std.math.*;
 fun main() = {
     var g: List[List[i32]];
     var d: List[i32[2]];
-    {
-        var v: i32;
-        while ({v = readI32(); v > 0}) {
-            var c = ',';
-            while (c == ',') {
-                var w = 0;
-                while ({c = readChar(); '0' <= c <= '9'})
-                    w = 10*w + (c-'0');
-                while (g.length() <= max(v,w)) {
-                    var x: List[i32];
-                    g.push(move x);
-                    d.push([-1,-1]);
-                }
-                g.at(v).push(w);
-                g.at(w).push(v);
+    var V: i32;
+    while ({V = readI32(); V != 0}) {
+        var c = ',';
+        while (c == ',') {
+            var W = 0;
+            while ({c = readChar(); '0' <= c <= '9'})
+                W = 10*W + (c-'0');
+            while (g.length() <= max(V,W)) {
+                var x: List[i32];
+                g.push(move x);
+                d.push([-1,-1]);
             }
+            g.at(V).push(W);
+            g.at(W).push(V);
         }
-    };
-    var s = [0, -1];
-    while (g.at(s[0]).length() != 2)
-        s[0] += 1;
+    }
+    var s = 0;
+    while (g.at(s).length() != 2)
+        s += 1;
     for (i in 0..2) {
-        d.at(s[i])[i] = 0;
+        d.at(s)[i] = 0;
         var q: Queue[i32];
-        q.push(s[i]);
+        q.push(s);
+        s = -1;
         while (q.length() > 0) {
             let v = q.pop();
-            if (s[1] == -1 and v != s[0] and g.at(v).length() == 2)
-                s[1] = v;
             for (w in g.at(v))
                 if (d.at(w)[i] == -1) {
                     d.at(w)[i] = d.at(v)[i]+1;
                     q.push(w);
+                    if (s == -1 and g.at(w).length() == 2)
+                        s = w;
                 }
         }
     }
