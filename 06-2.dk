@@ -23,13 +23,9 @@ fun main() = {
             }
         }
     };
-    var s = [-1, -1];
-    for (i in 0..g.length())
-        if (g.at(i).length() == 2) {
-            s[0] = i as i32;
-            break;
-        }
-
+    var s = [0, -1];
+    while (g.at(s[0]).length() != 2)
+        s[0] += 1;
     for (i in 0..2) {
         var di: ref List[i32] = &d[i];
         di.at(s[i]) = 0;
@@ -46,22 +42,20 @@ fun main() = {
                 }
         }
     }
-    let n = d[0].at(s[1]);
-    var xy: List[i32[2]];
-    for (i in 1..g.length())
-        xy.push([(d[0].at(i)-d[1].at(i)+n)/2, (d[0].at(i)+d[1].at(i)-n)/2]);
     let P = [(47,30),(29,59),(56,35)];
     for (x in [-1, 1])
         for (y in [-1, 1])
             for (f in [0,1])
-                for (i in [1, 2, 2025]) {
-                    let p = (P[0]._1 + x*(xy.at(i)[f] - xy.at(0)[f]),
-                             P[0]._2 + y*(xy.at(i)[1-f] - xy.at(0)[1-f]));
-                    if (i == 2025) {
+                for (v in [2, 3, 2026]) {
+                    let a = d[0].at(v) - d[0].at(1);
+                    let b = d[1].at(v) - d[1].at(1);
+                    let c = [(a-b)/2, (a+b)/2];
+                    let p = (P[0]._1 + x*c[f], P[0]._2 + y*c[1-f]);
+                    if (v == 2026) {
                         print(f"{p._1},{p._2}\n");
                         return 0;
                     }
-                    if (p != P[i])
+                    if (p != P[v-1])
                         break;
                 }
 }
