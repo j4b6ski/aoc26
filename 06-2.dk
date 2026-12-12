@@ -27,27 +27,26 @@ fun main() = {
         d.at(s)[i] = 0;
         var q: Queue[i32];
         q.push(s);
-        s = -1;
         while (q.length() > 0) {
             let v = q.pop();
             for (w in g.at(v))
                 if (d.at(w)[i] == -1) {
                     d.at(w)[i] = d.at(v)[i]+1;
                     q.push(w);
-                    if (s == -1 and g.at(w).length() == 2)
-                        s = w;
                 }
+            if (q.length() > 0 and g.at(v).length() == 2)
+                s = v;
         }
     }
     let P = [(47,30),(29,59),(56,35)];
     for (x in [-1, 1])
         for (y in [-1, 1])
-            for (f in [0,1])
+            for (f in [0, 1])
                 for (v in [2, 3, 2026]) {
                     let a = d.at(v)[0] - d.at(1)[0];
                     let b = d.at(v)[1] - d.at(1)[1];
-                    let c = [(a-b)/2, (a+b)/2];
-                    let p = (P[0]._1 + x*c[f], P[0]._2 + y*c[1-f]);
+                    let o = [(a-b)/2, (a+b)/2];
+                    let p = (P[0]._1 + x*o[f], P[0]._2 + y*o[1-f]);
                     if (v == 2026) {
                         print(f"{p._1},{p._2}\n");
                         return 0;
