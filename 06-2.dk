@@ -3,7 +3,7 @@ import exp.containers.*;
 import std.math.*;
 fun main() = {
     var g: List[List[i32]];
-    var ds: List[i32][4];
+    var d: List[i32][2];
     {
         var v: i32;
         while ({v = readI32(); v > 0}) {
@@ -15,42 +15,41 @@ fun main() = {
                 while (g.length() <= max(v,w)) {
                     var x: List[i32];
                     g.push(move x);
-                    for (i in 0..4)
-                        ds[i].push(-1);
+                    for (i in 0..2)
+                        d[i].push(-1);
                 }
                 g.at(v).push(w);
                 g.at(w).push(v);
             }
         }
     };
-    var s: List[i32];
+    var s = [-1, -1];
     for (i in 0..g.length())
         if (g.at(i).length() == 2) {
-            var d: ref List[i32] = &ds[s.length()];
-            s.push(i as i32);
-            d.at(i) = 0;
-            var q: Queue[i32];
-            q.push(i as i32);
-            while (q.length() > 0) {
-                let v = q.pop();
-                d.at(v);
-                for (w in g.at(v))
-                    if (d.at(w) == -1) {
-                        d.at(w) = d.at(v)+1;
-                        q.push(w);
-                    }
-            }
+            s[0] = i as i32;
+            break;
         }
-    let n = min(ds[0].at(s.at(1)), ds[0].at(s.at(2)));
-    var t: List[i32];
-    t.push(0);
-    for (i in 1..4)
-        if (ds[i].at(s.at(0)) == n)
-            t.push(i as i32);
+
+    for (i in 0..2) {
+        var di: ref List[i32] = &d[i];
+        di.at(s[i]) = 0;
+        var q: Queue[i32];
+        q.push(s[i]);
+        while (q.length() > 0) {
+            let v = q.pop();
+            if (s[1] == -1 and v != s[0] and g.at(v).length() == 2)
+                s[1] = v;
+            for (w in g.at(v))
+                if (di.at(w) == -1) {
+                    di.at(w) = di.at(v)+1;
+                    q.push(w);
+                }
+        }
+    }
+    let n = d[0].at(s[1]);
     var xy: List[i32[2]];
     for (i in 1..g.length())
-        xy.push([(ds[0].at(i)+ds[t.at(1)].at(i)-n)/2,
-                 (ds[0].at(i)+ds[t.at(2)].at(i)-n)/2]);
+        xy.push([(d[0].at(i)-d[1].at(i)+n)/2, (d[0].at(i)+d[1].at(i)-n)/2]);
     let P = [(47,30),(29,59),(56,35)];
     for (x in [-1, 1])
         for (y in [-1, 1])
