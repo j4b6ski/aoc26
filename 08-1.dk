@@ -1,0 +1,12 @@
+import exp.io.*;
+fun main() = {
+    var p = {readWord();readWord()};
+    let s = {readWord();readWord();readI32()-1};
+    let l = {readWord();readWord();readI32()};
+    var i = 0;
+    while ({i += 1; p.length() < s+l})
+        for (j in 0..i)
+            p.append(p.at(2*i-j-2));
+    for (j in s..s+l)
+        print(p.at(j));
+}
