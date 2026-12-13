@@ -1,0 +1,83 @@
+import exp.io.*;
+import exp.containers.*;
+var p: Map[String, (i32,i32)];
+var g: Map[String, List[((String,i32,i32)as type)|(bool,String,String)]];
+let e: List[((String,i32,i32)as type)|(bool,String,String)];
+fun main() = {
+    var q: Queue[String];
+    var s: String;
+    var c: char;
+    while ({s = readWord(); readWord().length() != 0})
+        if ({c = readChar(); c == 'a'}) {
+            q.push(copy s);
+            p.insert(copy s, ({readWord();readI32()}, readI32()));
+        }
+        else if (c == 'b') {
+            let s2 = {readWord();readWord()};
+            let s3 = {readWord();readWord()};
+            if (not g.contains(copy s))
+                g.insert(copy s, copy e);
+            if (not g.contains(copy s2))
+                g.insert(copy s2, copy e);
+            if (not g.contains(copy s3))
+                g.insert(copy s3, copy e);
+            g.at(copy s).push((true, copy s2, copy s3));
+            g.at(copy s2).push((false, copy s3, copy s));
+            g.at(copy s3).push((false, copy s2, copy s));
+        }
+        else {
+            let x = (44-(c as i8))*readI32();
+            let y = readI32();
+            let s2 = {readWord();readWord()};
+            if (not g.contains(copy s))
+                g.insert(copy s, copy e);
+            if (not g.contains(copy s2))
+                g.insert(copy s2, copy e);
+            g.at(copy s).push((copy s2, -x, -y));
+            g.at(copy s2).push((copy s, x, y));
+        }
+    while (not q.isEmpty()) {
+        let v = q.pop();
+        let xy = p.at(copy v);
+        if (v == "X".toString()) {
+            print(f"{xy._1},{xy._2}\n");
+            return 0;
+        }
+        if (not g.contains(copy v))
+            continue;
+        for (k in g.at(copy v)) {
+            match (&k) {
+                case a: ref (String,i32,i32) = {
+                    if (not p.contains(copy a._1)) {
+                        p.insert(copy a._1, (xy._1+a._2, xy._2+a._3));
+                        q.push(copy a._1);
+                    }
+                };
+                case b: ref (bool, String, String) = {
+                    if (b._1) {
+                        if (p.contains(copy b._2) and not p.contains(copy b._3)) {
+                            let xy2 = p.at(copy b._2);
+                            p.insert(copy b._3, (2*xy._1-xy2._1, 2*xy._2-xy2._2));
+                            q.push(copy b._3);
+                        }
+                        else if (p.contains(copy b._3) and not p.contains(copy b._2)) {
+                            let xy2 = p.at(copy b._3);
+                            p.insert(copy b._2, (2*xy._1-xy2._1, 2*xy._2-xy2._2));
+                            q.push(copy b._2);
+                        }
+                    }
+                    else if (p.contains(copy b._2) and not p.contains(copy b._3)) {
+                        let xy2 = p.at(copy b._2);
+                        p.insert(copy b._3, ((xy._1+xy2._1)/2,(xy._2+xy2._2)/2));
+                        q.push(copy b._3);
+                    }
+                    else if (p.contains(copy b._3) and not p.contains(copy b._2)) {
+                        let xy2 = p.at(copy b._3);
+                        p.insert(copy b._2, (2*xy2._1-xy._1,2*xy2._2-xy._2));
+                        q.push(copy b._2);
+                    }
+                };
+            }
+        }
+    }
+}
